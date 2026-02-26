@@ -813,4 +813,29 @@ document.addEventListener('DOMContentLoaded', function() {
     startRealTimeUpdates();
     
     console.log('Initialization complete - Auto-refreshing every 5 seconds');
+    
 });
+
+// Success Modal Functions
+function showSuccessModal(message) {
+    const modal = document.getElementById('successModal');
+    const messageEl = document.getElementById('successMessage');
+    
+    if (message) {
+        messageEl.textContent = message;
+    }
+    
+    modal.classList.add('show');
+    
+    // Auto close after 2 seconds
+    setTimeout(() => {
+        closeSuccessModal();
+    }, 2000);
+}
+
+function closeSuccessModal() {
+    const modal = document.getElementById('successModal');
+    modal.classList.remove('show');
+}
+
+// Modified update function in your PHP code - Change this part:

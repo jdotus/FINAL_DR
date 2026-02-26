@@ -2,6 +2,24 @@
 
 require_once 'config.php'; // Move your database connection here
 
+// Start session if not already started
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Check for success message
+$show_success_modal = false;
+$success_modal_message = "Invoice updated successfully!";
+
+if (isset($_GET['success']) && $_GET['success'] == 1) {
+    $show_success_modal = true;
+    if (isset($_SESSION['update_message'])) {
+        $success_modal_message = $_SESSION['update_message'];
+        // Clear the session message
+        unset($_SESSION['update_message']);
+    }
+}
+
 function cleanNumeric($value)
 {
     return floatval(str_replace(',', '', $value ?? '0'));
@@ -759,10 +777,23 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         }
                         break;
                 }
+                // $conn->commit();
+                // $success_message = "Invoice updated successfully!";
+                // header("Location: " . $_SERVER['PHP_SELF'] . "?edit=" . $main_id);
+                // exit();
+                
                 $conn->commit();
-                $success_message = "Invoice updated successfully!";
-                header("Location: " . $_SERVER['PHP_SELF'] . "?edit=" . $main_id);
+
+                // Instead of setting a message variable, we'll use a session or query parameter
+                session_start();
+                $_SESSION['update_success'] = true;
+                $_SESSION['update_message'] = "Invoice updated successfully!";
+                $_SESSION['updated_id'] = $main_id;
+
+                // Redirect without edit parameter to show success modal
+                header("Location: " . $_SERVER['PHP_SELF'] . "?success=1&id=" . $main_id);
                 exit();
+
             } catch (Exception $e) {
                 $conn->rollback();
                 $error_message = "Error updating invoice: " . $e->getMessage();
@@ -2182,6 +2213,34 @@ $stmt_bnew->close();
             </div>
         <?php endif; ?>
     <?php endif; ?>
+    <!-- Success Message Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-modal-content">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3>Success!</h3>
+            <p id="successMessage">Invoice updated successfully!</p>
+            <button class="btn-success" onclick="closeSuccessModal()">OK</button>
+            <!-- Optional progress bar -->
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Check if we need to show success modal on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Your existing code...
+            
+            // Check for success modal
+            <?php if ($show_success_modal): ?>
+            setTimeout(function() {
+                showSuccessModal('<?php echo $success_modal_message; ?>');
+            }, 100);
+            <?php endif; ?>
+        });
+    </script>
 </body>
 
 </html>
