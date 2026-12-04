@@ -754,15 +754,19 @@ document.addEventListener("DOMContentLoaded", function() {
     }
     
     // Validate DR Number on form submission
-    const form = document.getElementById('myForm');
-    if (form) {
-        form.addEventListener('submit', function(e) {
-            if (!validateDRNumberOnSubmit()) {
-                e.preventDefault();
-                return false;
-            }
-        });
-    }
+        const form = document.getElementById('myForm');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                if (!validateDRNumberOnSubmit()) {
+                    e.preventDefault();
+                    return false;
+                }
+
+                setTimeout(() => {
+                    window.location.reload();
+                }, 100);
+            });
+        }
     // ===== END DR NUMBER DUPLICATE CHECK =====
     
     // Initial update of max serials
