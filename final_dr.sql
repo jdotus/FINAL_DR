@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 24, 2026 at 02:49 AM
+-- Generation Time: Dec 04, 2026 at 06:34 AM
 -- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- PHP Version: 8.0.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -116,6 +116,13 @@ CREATE TABLE `historyv2` (
   `status` varchar(50) NOT NULL DEFAULT 'CREATED'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `historyv2`
+--
+
+INSERT INTO `historyv2` (`id`, `si_number`, `dr_number`, `delivered_to`, `tin`, `address`, `terms`, `particulars`, `si_date`, `type`, `created_at`, `machine_model`, `serial_no`, `quantity`, `price`, `total`, `under_po_no`, `under_invoice_no`, `note`, `delivery_type`, `unit_type`, `item_description`, `mr_start`, `mr_end`, `color_impression`, `black_impression`, `color_large_impression`, `technician_name`, `pr_number`, `status`) VALUES
+(1, '111111', '11111', 'PSA', '1313213', 'asdasdadsad', '123', '123', '2026-09-25', 'usedmachine', '2026-09-25 13:36:57', 'Apv 5575', '123456', NULL, '', '', NULL, NULL, NULL, 'complete', 'UNIT', NULL, '321321', NULL, '0', '1000', '0', NULL, NULL, 'CREATED');
+
 -- --------------------------------------------------------
 
 --
@@ -135,6 +142,13 @@ CREATE TABLE `main` (
   `type` varchar(100) NOT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `main`
+--
+
+INSERT INTO `main` (`id`, `si_number`, `dr_number`, `delivered_to`, `tin`, `address`, `terms`, `particulars`, `si_date`, `type`, `created_at`) VALUES
+(1, '111111', '11111', 'PSA', '1313213', 'asdasdadsad', '123', '123', '2026-09-25', 'usedmachine', '2026-09-25 13:36:57');
 
 -- --------------------------------------------------------
 
@@ -216,6 +230,13 @@ CREATE TABLE `used_machine` (
   `status` varchar(50) NOT NULL DEFAULT 'CREATED',
   `created_at` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `used_machine`
+--
+
+INSERT INTO `used_machine` (`id`, `dr_number`, `unit_type`, `machine_model`, `serial_no`, `mr_start`, `color_impression`, `black_impression`, `color_large_impression`, `status`, `created_at`) VALUES
+(1, 11111, 'UNIT', 'Apv 5575', '123456', '321321', '0', '1000', '0', 'CREATED', '2026-09-25 13:36:57');
 
 --
 -- Indexes for dumped tables
@@ -301,13 +322,13 @@ ALTER TABLE `dr_with_price`
 -- AUTO_INCREMENT for table `historyv2`
 --
 ALTER TABLE `historyv2`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `main`
 --
 ALTER TABLE `main`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `pullout_machine`
@@ -331,7 +352,7 @@ ALTER TABLE `used_dr`
 -- AUTO_INCREMENT for table `used_machine`
 --
 ALTER TABLE `used_machine`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
