@@ -576,7 +576,7 @@ function savePulloutOnly($pdo, $si_number, $dr_number, $delivered_to, $date, $ad
     return $record_id;
 }
 
-// Dynamic Both Pullout Replacement - based on serials
+// Dynamic Both Pullout & Replacement - based on serials
 function saveBothPulloutReplacement($pdo, $si_number, $dr_number, $delivered_to, $date, $address, $terms, $particulars, $tin, $unit_type, $post)
 {
     $record_id = null;

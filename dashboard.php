@@ -1086,7 +1086,24 @@ $stmt_bnew->close();
                                         <td><?php echo htmlspecialchars($row['terms']); ?></td>
                                         <td class="text-truncate"><?php echo htmlspecialchars($row['particulars']); ?></td>
                                         <td><?php echo date('M d, Y', strtotime($row['si_date'])); ?></td>
-                                        <td> <?php echo htmlspecialchars($row['type']); ?></td>
+                                        <?php if($row['type'] == 'bnew'): ?>
+                                            <td>Brand New Machines</td>
+                                        <?php elseif($row['type'] == 'usedmachine'): ?>
+                                            <td>Used Machines</td>
+                                        <?php elseif($row['type'] == 'drinvoice'): ?>
+                                            <td>DR Invoice</td>
+                                        <?php elseif($row['type'] == 'replacementmachine'): ?>
+                                            <td>Replacement Machine</td>
+                                        <?php elseif($row['type'] == 'drwithprice'): ?>
+                                            <td>DR with Price</td>
+                                        <?php elseif($row['type'] == 'useddr'): ?>
+                                            <td>Used DR</td>
+                                        <?php elseif($row['type'] == 'pulloutmachine'): ?>
+                                            <td>Pullout Machine</td>
+                                        <?php elseif($row['type'] == 'pulloutandreplacement'): ?>
+                                            <td>Pullout and Replacement</td>
+                                        <?php endif; ?>
+                                        <!-- <td> <?php echo htmlspecialchars($row['type']); ?></td> -->
                                         <!-- In your table row -->
                                         <td class="action-cell">
                                             <div class="action-buttons">

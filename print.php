@@ -212,7 +212,7 @@ $conn->close();
 
         td,
         th {
-            border: 1px solid red;
+            /* border: 1px solid red; */
             text-align: center;
             box-sizing: border-box;
             vertical-align: top;
